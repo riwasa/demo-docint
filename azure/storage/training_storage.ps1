@@ -1,8 +1,8 @@
 # *****************************************************************************
 #
-# File:        resource_group.ps1
+# File:        training_storage.ps1
 #
-# Description: Creates a Resource Group.
+# Description: Creates a Storage Account for training files.
 #
 # THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 # IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -11,18 +11,24 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-#
+# 
 # *****************************************************************************
 
 # Get script variables.
 . $PSScriptRoot\..\script_variables.ps1
 
-# Create a Resource Group.
-Write-Host "Creating a Resource Group"
+# Get the public IP address of the local machine.
+Write-Host "Getting the public IP address of the local machine"
+$localPublicIp = Get-LocalPublicIp 
 
-az deployment sub create `
-  --name "$($resourceNamePrefix)_$($location)_resource_group" `
-  --location $location `
-  --template-file "resource_group.bicep" `
-  --parameters name="$resourceGroupName" `
-               location="$location"
+# Create a Storage Account.
+Write-Host "Creating a Storage Account"
+
+az deployment group create `
+  --name "training_storage" `
+  --resource-group "$resourceGroupName" `
+  --template-file "training_storage.bicep" `
+  --parameters "training_storage.parameters.json" `
+  --parameters localIpAddress="$localPublicIp" `
+               location="$location" `
+               storageAccountName="$trainingStorageAccountName"
