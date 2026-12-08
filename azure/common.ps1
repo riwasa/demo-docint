@@ -17,11 +17,22 @@ $resourceNameRawPrefix = "riedemodocint"
 # Resource Group.
 $resourceGroupName = "$($resourceNamePrefix)-rg"
 
-
-
 # ***********************************************
 # Resource values.
 # ***********************************************
+
+# Application Insights Component.
+$applicationInsightsComponentName = "$($resourceNamePrefix)-appi"
+
+# Log Analytics Workspace.
+$logAnalyticsWorkspaceName = "$($resourceNamePrefix)-log"
+
+# SQL Database and server.
+$sqlDatabaseName = "$($resourceNamePrefix)-sqldb"
+$sqlServerName = "$($resourceNamePrefix)-sql"
+
+
+
 
 # Storage.
 $trainingStorageAccountName = "$($resourceNameRawPrefix)trainst"

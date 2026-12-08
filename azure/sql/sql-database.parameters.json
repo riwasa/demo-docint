@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "maxSizeBytes": {
+      "value": 2147483648
+    },
+    "skuName": {
+      "value": "Basic"
+    },
+    "skuTier": {
+      "value": "Basic"
+    }
+  }
+}
